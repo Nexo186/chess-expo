@@ -8,9 +8,11 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0c0f14",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nexo186.chess"
     },
     "android": {
+      "package": "com.nexo186.chess",
       "adaptiveIcon": {
         "backgroundColor": "#101722",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -21,6 +23,7 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": ["./plugins/withAndroidBuildFixes.cjs"]
   }
 }

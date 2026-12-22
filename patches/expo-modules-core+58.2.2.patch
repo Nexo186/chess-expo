@@ -1,0 +1,22 @@
+diff --git a/node_modules/expo-modules-core/android/CMakeLists.txt b/node_modules/expo-modules-core/android/CMakeLists.txt
+index c8229ee..d8b34d6 100644
+--- a/node_modules/expo-modules-core/android/CMakeLists.txt
++++ b/node_modules/expo-modules-core/android/CMakeLists.txt
+@@ -4,6 +4,10 @@ set(CMAKE_CXX_STANDARD 20)
+ 
+ project(expo-modules-core)
+ 
++# React Native passes CMAKE_CXX_STANDARD_LIBRARIES without the C++ runtime;
++# restore libc++ so the shared libraries here resolve their libc++ symbols.
++set(CMAKE_CXX_STANDARD_LIBRARIES "${CMAKE_CXX_STANDARD_LIBRARIES} -lc++_shared")
++
+ include(${CMAKE_SOURCE_DIR}/cmake/variables.cmake)
+ include(${CMAKE_SOURCE_DIR}/cmake/common.cmake)
+ 
+@@ -36,3 +40,6 @@ endif ()
+ if (EXPO_MODULES_V2_CPP_DIR AND EXISTS "${EXPO_MODULES_V2_CPP_DIR}/CMakeLists.txt")
+   include(${CMAKE_SOURCE_DIR}/cmake/modulesV2.cmake)
+ endif ()
++
++
++
